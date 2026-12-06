@@ -1,34 +1,57 @@
+
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>這裡輸入你的網頁標題</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Planner</title>
+
   <style>
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
+
     html, body {
       width: 100%;
       height: 100%;
-      overflow: hidden; /* 防止外層出現雙重捲軸 */
-      background-color: #ffffff; /* 可改成與你網頁背景一致的顏色 */
+      overflow: hidden;
+      background: #ffffff;
     }
+
     iframe {
       position: fixed;
-      top: -28px; /* 向上推移 28px 隱藏 Google 橫幅 */
+      top: -28px;
       left: 0;
       width: 100vw;
-      height: calc(100vh + 28px); /* 補回被推上去的高度，確保底部滿版 */
-      height: calc(100dvh + 28px); /* 針對手機瀏覽器網址列動態高度優化 */
+      height: calc(100vh + 28px);
+      height: calc(100dvh + 28px);
       border: none;
     }
   </style>
 </head>
+
 <body>
-  <!-- 請將下方 src 雙引號內的網址換成你的 GAS 網址 -->
-  <iframe src="https://script.google.com/macros/s/AKfycbyVRA_kQKHQq2G5JWQRN6BtPkIJjLvPDurCwOGjTsfNcMSxzMgn6bzLSOayelZu8HnyfA/exec" allow="geolocation; microphone; camera"></iframe>
+
+<script>
+  const GAS_URL = "https://script.google.com/macros/s/AKfycbyVRA_kQKHQq2G5JWQRN6BtPkIJjLvPDurCwOGjTsfNcMSxzMgn6bzLSOayelZu8HnyfA/exec";
+
+  const isMobile = /iPhone|iPad|iPod|Android/i.test(
+    navigator.userAgent
+  );
+
+  if (isMobile) {
+    // 手機直接開啟 GAS，避開 Safari iframe 授權問題
+    window.location.replace(GAS_URL);
+  } else {
+    // 電腦維持 GitHub iframe 模式
+    document.write(
+      '<iframe src="' + GAS_URL +
+      '" allow="geolocation; microphone; camera"></iframe>'
+    );
+  }
+</script>
+
 </body>
 </html>
